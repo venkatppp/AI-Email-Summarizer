@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Gmail</title>
+      <link rel="stylesheet" href="/static/style.css">
+      <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+   </head>
+   <body>
+      <header class="gmail-header">
+         <div class="header-left">
+            <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_default_2x_r5.png"
+               alt="Gmail"
+               class="gmail-logo">
+         </div>
+         <div class="header-center">
+            <div class="search-wrapper">
+               <span class="material-symbols-outlined">search</span>
+               <input 
+                  type="text"
+                  class="gmail-search-input"
+                  placeholder="Search mail"
+                  >
+               <span class="material-symbols-outlined">tune</span>
+            </div>
+         </div>
+         <div class="header-right">
+            <button class="icon-btn"><span class="material-symbols-outlined">help_outline</span></button>
+            <button class="icon-btn"><span class="material-symbols-outlined">settings</span></button>
+            <button class="icon-btn"><span class="material-symbols-outlined">apps</span></button>
+            <button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button>
+            <div class="profile-btn">S</div>
+         </div>
+      </header>
+      <div class="main-container">
+         <!-- MINI SIDEBAR -->
+         <div class="mini-sidebar">
+            <button class="icon-btn menu-btn" id="menuToggle">
+            <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="mini-item active">
+               <span class="badge" id="miniInboxCount">0</span>
+               <span class="material-symbols-outlined">mail</span>
+               <span class="mini-label">Mail</span>
+            </div>
+            <div class="mini-item">
+               <span class="material-symbols-outlined">chat</span>
+               <span class="mini-label">Chat</span>
+            </div>
+            <div class="mini-item">
+               <span class="material-symbols-outlined">videocam</span>
+               <span class="mini-label">Meet</span>
+            </div>
+         </div>
+         <!-- MAIN SIDEBAR -->
+         <aside class="sidebar">
+            <button class="compose-btn">
+            <span class="material-symbols-outlined">edit</span>
+            <span>Compose</span>
+            </button>
+            <nav class="nav-menu">
+               <a href="#" class="nav-item active" id="inboxNav"><span class="material-symbols-outlined">inbox</span><span class="nav-label">Inbox</span><span class="nav-count"></span></a>
+               <a href="#" class="nav-item" id="starredNav"><span class="material-symbols-outlined">star</span><span class="nav-label">Starred</span><span class="nav-count" id="starredCount"></span></a>            <a href="#" class="nav-item"><span class="material-symbols-outlined">schedule</span><span class="nav-label">Snoozed</span></a>
+               <a href="#" class="nav-item"><span class="material-symbols-outlined">send</span><span class="nav-label">Sent</span></a>
+               <a href="#" class="nav-item" id="draftsNav"><span class="material-symbols-outlined">description</span><span class="nav-label">Drafts</span><span class="nav-count" id="draftCount"></span></a>
+               <a href="#" class="nav-item" id="purchasesNav"><span class="material-symbols-outlined">shopping_bag</span><span class="nav-label">Purchases</span><span class="nav-count" id="purchaseCount"></span></a>
+               <a href="#" class="nav-item" id="toggleMore">
+               <span class="material-symbols-outlined" id="moreIcon">expand_more</span>
+               <span class="nav-label" id="moreText">More</span>
+               </a>
+               <!-- HIDDEN ITEMS -->
+               <div id="moreSection" class="hidden">
+                  <a href="#" class="nav-item">
+                  <span class="material-symbols-outlined">label_important</span>
+                  <span class="nav-label">Important</span>
+                  </a>
+                  <a href="#" class="nav-item">
+                  <span class="material-symbols-outlined">schedule_send</span>
+                  <span class="nav-label">Scheduled</span>
+                  </a>
+                  <a href="#" class="nav-item">
+                  <span class="material-symbols-outlined">all_inbox</span>
+                  <span class="nav-label">All Mail</span>
+                  </a>
+                  <a href="#" class="nav-item" id="spamNav">
+                  <span class="material-symbols-outlined">report</span>
+                  <span class="nav-label">Spam</span>
+                  </a>
+                  <a href="#" class="nav-item">
+                  <span class="material-symbols-outlined">delete</span>
+                  <span class="nav-label">Bin</span>
+                  </a>
+                  <a href="#" class="nav-item">
+                  <span class="material-symbols-outlined">unsubscribe</span>
+                  <span class="nav-label">Manage subscriptions</span>
+                  </a>
+                  <a href="#" class="nav-item">
+                  <span class="material-symbols-outlined">settings</span>
+                  <span class="nav-label">Manage labels</span>
+                  </a>
+                  <a href="#" class="nav-item">
+                  <span class="material-symbols-outlined">add</span>
+                  <span class="nav-label">Create new label</span>
+                  </a>
+               </div>
+            </nav>
+            <div class="labels-section">
+               <div class="labels-header">
+                  <span>Labels</span>
+                  <span class="material-symbols-outlined">add</span>
+               </div>
+            </div>
+         </aside>
+         <!-- EMAIL CONTENT -->
+         <main class="email-content">
+            <div class="toolbar" id="emailToolbar">
+               <div class="toolbar-left">
+                  <!-- ALWAYS VISIBLE -->
+                  <div class="select-wrapper">
+                     <input type="checkbox" id="selectAllCheckbox">
+                     <span class="material-symbols-outlined dropdown-arrow">
+                     arrow_drop_down
+                     </span>
+                  </div>
+                  <!-- NORMAL MODE -->
+                  <div class="normal-tools">
+                     <div class="toolbar-icon">
+                        <span class="material-symbols-outlined">refresh</span>
+                     </div>
+                     <div class="toolbar-icon">
+                        <span class="material-symbols-outlined">more_vert</span>
+                     </div>
+                  </div>
+                  <!-- BULK MODE -->
+                  <div class="bulk-tools">
+                     <div class="toolbar-icon">
+                        <span class="material-symbols-outlined">archive</span>
+                     </div>
+                     <div class="toolbar-icon">
+                        <span class="material-symbols-outlined">report</span>
+                     </div>
+                     <div class="toolbar-icon" id="bulkDeleteBtn">
+                        <span class="material-symbols-outlined">delete</span>
+                     </div>
+                     <div class="toolbar-divider"></div>
+                     <div class="toolbar-icon">
+                        <span class="material-symbols-outlined">mark_email_unread</span>
+                     </div>
+                     <div class="toolbar-icon">
+                        <span class="material-symbols-outlined">drive_file_move</span>
+                     </div>
+                     <div class="toolbar-icon">
+                        <span class="material-symbols-outlined">more_vert</span>
+                     </div>
+                  </div>
+               </div>
+               <div class="toolbar-right">
+                  <span class="page-info">1-50 of 50</span>
+                  <span class="material-symbols-outlined">chevron_left</span>
+                  <span class="material-symbols-outlined">chevron_right</span>
+               </div>
+            </div>
+            <!-- TABS -->
+            <div class="email-tabs" id="emailTabs">
+               <!-- PRIMARY TAB -->
+               <div class="tab active">
+                  <span class="material-symbols-outlined">inbox</span>
+                  Primary
+               </div>
+               <!-- PROMOTIONS TAB -->
+               <div class="tab">
+                  <span class="material-symbols-outlined">sell</span>
+                  Promotions
+                  <span class="tab-badge1" id="promoCount"></span>
+               </div>
+               <!-- SOCIAL TAB -->
+               <div class="tab">
+                  <span class="material-symbols-outlined">group</span>
+                  Social
+                  <span class="tab-badge2" id="socialCount"></span>
+               </div>
+               <div class="tab">
+                  <span class="material-symbols-outlined">info</span>
+                  Updates
+                  <span class="tab-badge3" id="updateCount"></span>
+               </div>
+            </div>
+            <!-- EMAIL LIST -->
+            <div class="email-list" id="emailList"></div>
+            <div id="emailView" class="email-view" style="display:none;">
+               <div class="gmail-open-toolbar">
+                  <div class="open-left">
+                     <button onclick="goBack()" class="toolbar-btn">
+                     <span class="material-symbols-outlined">arrow_back</span>
+                     </button>
+                     <button class="toolbar-btn">
+                     <span class="material-symbols-outlined">archive</span>
+                     </button>
+                     <button class="toolbar-btn">
+                     <span class="material-symbols-outlined">report</span>
+                     </button>
+                     <button class="toolbar-btn">
+                     <span class="material-symbols-outlined">delete</span>
+                     </button>
+                     <button class="toolbar-btn">
+                     <span class="material-symbols-outlined">mark_email_unread</span>
+                     </button>
+                     <button class="toolbar-btn">
+                     <span class="material-symbols-outlined">move_to_inbox</span>
+                     </button>
+                  </div>
+                  <div class="open-right">
+                     <button class="toolbar-btn">
+                     <span class="material-symbols-outlined">more_vert</span>
+                     </button>
+                  </div>
+               </div>
+               <h2 id="viewSubject" class="gmail-subject"></h2>
+               <div class="gmail-sender-row">
+                  <div class="gmail-avatar">
+                     <img src="https://lh3.googleusercontent.com/a/default-user=s80-p" class="open-email-img">
+                  </div>
+                  <div class="gmail-sender-details">
+                     <div class="sender-top">
+                        <span id="viewSenderName" class="sender-name"></span>
+                        <span id="viewSenderEmail" class="sender-email">office@company.com</span>
+                     </div>
+                     <div class="to-line">to me</div>
+                  </div>
+                     
+                  <div id="viewDate" class="gmail-date"></div>
+                  
+                  <div class="sender-actions">
+                     <span class="material-symbols-outlined small-icon">star</span>
+                     <span class="material-symbols-outlined small-icon">reply</span>
+                     <span class="material-symbols-outlined small-icon">more_vert</span>
+                  </div>
+               </div>
+               <div class="gmail-body-container">
+                  <div id="viewBody" class="gmail-body"></div>
+                  <div class="gmail-summary-box">
+                     <div class="summary-header">
+                        <h3>📝 Summary</h3>
+                        <div id="viewEmailType" class="email-type-badge"></div>
+                     </div>
+                     <ul id="viewSummary"></ul>
+                  </div>
+                  <div class="gmail-reply-section">
+                     <button class="gmail-reply-btn">
+                     <span class="material-symbols-outlined">reply</span> Reply
+                     </button>
+                     <button class="gmail-reply-btn">
+                     <span class="material-symbols-outlined">forward</span> Forward
+                     </button>
+                  </div>
+               </div>
+            </div>
+         </main>
+         <div class="right-sidebar">
+            <div class="right-app">
+               <img src="https://www.gstatic.com/companion/icon_assets/calendar_2020q4_2x.png">
+            </div>
+            <div class="right-app">
+               <img src="https://www.gstatic.com/companion/icon_assets/keep_2020q4v3_2x.png">
+            </div>
+            <div class="right-app">
+               <img src="https://www.gstatic.com/companion/icon_assets/tasks_2021_2x.png">
+            </div>
+            <div class="right-app">
+               <img src="https://www.gstatic.com/companion/icon_assets/contacts_2022_2x.png">
+            </div>
+            <div class="right-divider"></div>
+            <div class="right-app">
+               <span class="material-symbols-outlined">add</span>
+            </div>
+         </div>
+      </div>
+      <script src="{{ url_for('static', filename='app.js') }}"></script>
+   </body>
+</html>
